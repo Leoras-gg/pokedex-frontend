@@ -1,98 +1,3 @@
-## Pokédex Fullstack
-
-Projeto de teste técnico — Pokédex interativa com autenticação e favoritos.
-
-                ┌─────────────┐
-                │  Frontend   │
-                │ React App   │
-                └─────┬───────┘
-                      │
-                      │ HTTP Requests (fetch / axios)
-                      ▼
-             ┌─────────────────────┐
-             │     Express App     │  src/app.js
-             └─────────┬───────────┘
-                       │
-        ┌──────────────┴────────────────┐
-        │                               │
-        ▼                               ▼
-┌───────────────┐                ┌───────────────┐
-│  Middleware   │                │   Routes      │
-│               │                │               │
-│ authMiddleware│                │ /api/pokemons │
-│  (JWT check)  │                │ /all → getAllPokemons()
-│ errorHandler  │                │ /api/auth     │
-└───────────────┘                │ /register → register()
-                                 │ /login → login()
-                                 │ /api/favorites │
-                                 │ GET / → getFavorites()
-                                 │ POST /add → addFavorite()
-                                 │ DELETE /:id → removeFavorite()
-                                 └─────┬─────────┘
-                                       │
-                                       ▼
-                             ┌─────────────────┐
-                             │ Controllers     │
-                             │                 │
-                             │ pokemonController│
-                             │ authController  │
-                             │ favoritesController │
-                             └────────┬────────┘
-                                      │
-                                      ▼
-                             ┌─────────────────┐
-                             │  Services /     │
-                             │  Utils          │
-                             │ pokemonService  │
-                             │ pokemonCache    │
-                             └────────┬────────┘
-                                      │
-                                      ▼
-                             ┌─────────────────┐
-                             │   MongoDB       │
-                             │ (Users & Fav)   │
-                             └─────────────────┘
-
-Descrição do Fluxo
-
-Frontend faz requisições HTTP para o backend:
-
-Pokémons (/api/pokemons/all)
-
-Autenticação (/api/auth/register, /api/auth/login)
-
-Favoritos (/api/favorites)
-
-Middleware
-
-authMiddleware: protege rotas que precisam de login, decodificando JWT e anexando req.user.
-
-errorHandler: captura erros não tratados e retorna JSON com status 500.
-
-Controllers
-
-pokemonController: busca todos os Pokémons com cache e normalização.
-
-authController: registra novos usuários e realiza login, gerando JWT.
-
-favoritesController: adiciona, remove e retorna favoritos de um usuário.
-
-Services / Utils
-
-pokemonService: faz fetch de dados detalhados da PokéAPI (sprite, tipos, cries).
-
-pokemonCache: cache em memória para reduzir requisições à PokéAPI.
-
-Banco de Dados
-
-MongoDB com Mongoose:
-
-Usuários (User) com email, password e favorites.
-
-Senhas criptografadas via bcrypt antes de salvar.
-
-JWT usado para autenticação.
-
 # Pokédex Frontend
 
 Frontend da Pokédex construída em **React**. Este projeto consome a API de Pokémons do backend, permitindo buscar, filtrar, favoritar e visualizar detalhes de cada Pokémon.
@@ -110,6 +15,7 @@ Frontend da Pokédex construída em **React**. Este projeto consome a API de Pok
 
 ## Estrutura do Projeto
 
+```
 src/
 ├── assets/ # Imagens e ícones (types, sprites, etc.)
 ├── components/ # Componentes reutilizáveis
@@ -133,7 +39,7 @@ src/
 │ └── typeIcons.js
 ├── App.jsx
 └── main.jsx
-
+```
 
 ---
 
@@ -245,21 +151,28 @@ src/
 ## Como Rodar
 
 1. Clonar o repositório:
-```bash
+```
 git clone <repo-url>
 cd frontend
+``` 
 
 2. Instalar dependencias
-```bash
+
+```
 npm install
+```
 
 3. Rodar aplicação:
 
+```
 npm run dev
+```
 
 4. Abrir no navegador
 
+```
 http://localhost:5173
+```
 
 O frontend espera que o backend esteja rodando em http://localhost:3001.
 
@@ -276,3 +189,16 @@ O frontend espera que o backend esteja rodando em http://localhost:3001.
 -Busca: debounce de 400ms para performance.
 
 -Design: inspirado na Nintendo, cores temáticas por tipo, cards e modais modernos e responsivos.
+
+---
+
+## 📄 Licença
+
+Este projeto está licenciado sob a Licença MIT, permitindo uso, modificação e distribuição para fins educacionais.
+
+---
+
+## 👤 Autor
+
+Desenvolvido por Leandro Horas
+Projeto criado para estudo, aprendizado e avaliação técnica.
