@@ -46,7 +46,7 @@ export default function PokemonModal({ pokemon, onClose }) {
               {pokemon.types.map(type => (
                 <img
                   key={type}
-                  src={`/types/${type}.svg`} // caminho dos ícones de tipo
+                  src={`./assets/type-icons/${type}.svg`} // caminho dos ícones de tipo
                   alt={type} // acessibilidade
                   title={type.charAt(0).toUpperCase() + type.slice(1)} // tooltip
                   className="type-icon"
