@@ -1,0 +1,133 @@
+/* ==============================
+   Card de Pokémon
+   ============================== */
+.pokemon-card {
+  position: relative;                /* necessário para posicionar ID e tipos */
+  width: 200px;
+  height: 250px;                     /* altura maior para acomodar sprite e rodapé */
+  background: #f5f5f5;               /* cor de fundo neutra inicial */
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1); /* sombra sutil */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
+  box-sizing: border-box;
+  transition: transform 0.2s;        /* animação leve ao hover */
+}
+
+.pokemon-card:hover {
+  transform: translateY(-5px);       /* efeito de elevação ao passar o mouse */
+}
+
+/* ==============================
+   Número do Pokémon no canto superior esquerdo
+   ============================== */
+.pokemon-id {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  font-weight: bold;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+/* ==============================
+   Tipos do Pokémon no canto superior direito
+   ============================== */
+.pokemon-types {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  gap: 4px; /* espaçamento entre ícones */
+}
+
+/* ==============================
+   Ícones de tipo
+   ============================== */
+.type-icon {
+  width: 46px;
+  height: 40px;
+  border-radius: 50%;
+  background: #eee;      /* cor neutra padrão para placeholder */
+  padding: 6px;
+  transition: transform 0.2s, filter 0.2s;
+}
+
+.type-icon:hover {
+  transform: scale(1.2); /* leve zoom */
+  filter: saturate(150%); /* aumenta saturação */
+}
+
+/* ==============================
+   Sprite do Pokémon centralizado
+   ============================== */
+.pokemon-image {
+  flex: 1; /* ocupa espaço restante */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.pokemon-image img {
+  max-width: 180px;  /* corrigido de '180x' para '180px' */
+  max-height: 180px;
+}
+
+/* ==============================
+   Rodapé do card: nome + estrela de favorito
+   ============================== */
+.pokemon-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.pokemon-name {
+  margin: 0;
+  font-size: 1.1rem;
+  text-transform: capitalize; /* primeira letra maiúscula */
+}
+
+/* ==============================
+   Botão de favorito
+   ============================== */
+.favorite-btn {
+  cursor: pointer;
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+
+  /* estrela inativa mais visível */
+  color: #0a0303;
+
+
+  transition: transform 0.2s, color 0.2s;
+}
+
+/* Hover */
+.favorite-btn:hover {
+  transform: scale(1.2);
+  color: #888;
+}
+
+/* Favorito ativo */
+.favorite-btn.active {
+  color: gold;
+  text-shadow:
+    -1px -1px 0 #b8860b,
+     1px -1px 0 #b8860b,
+    -1px  1px 0 #b8860b,
+     1px  1px 0 #b8860b;
+}
+
+.favorite-btn:hover {
+  color: orange; /* feedback visual */
+}
+/* ==============================
+   Fim do arquivo pokemon-card.css
+   ============================== */
